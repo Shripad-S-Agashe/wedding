@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-12T06:52:37.536Z",
+        "reason": "Claude decided: warm gold glow on the Om, diyas and blessing depicts lamp/divine light for a Shiva-Parvati wedding invite; user asked for a godly aesthetic"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-12T06:52:37.727Z",
+        "reason": "Claude decided: gold-foil sheen on the couple's names imitates printed patrika foil; intentional for the wedding invite"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-12T07:47:35.933Z",
+        "reason": "Claude decided: purple Marathi ink is taken from the user's own printed Marathi patrika (purple Devanagari text on cream); no purple gradients used"
+      }
+    ]
+  }
+}
