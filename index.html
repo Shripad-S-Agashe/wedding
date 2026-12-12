@@ -31,7 +31,10 @@ body{margin:0;font-family:var(--serif);color:var(--ink);background:var(--sage);o
 body:has(#gate:not(.gone)){overflow:hidden}
 html[lang=mr] body{font-family:var(--deva)}
 html[lang=mr]{--body:var(--deva)}
-body{font-synthesis:none} /* Tiro has one weight; fake bold smears Devanagari */
+body{font-synthesis:none}
+/* Tiro is the only web font here with correct Marathi श/ल and श्री; a thin stroke gives headings the patrika's weight */
+.g-mr,html[lang=mr] h2,html[lang=mr] .names .name,.blessing{-webkit-text-stroke:.045em currentColor;paint-order:stroke fill}
+html[lang=mr] .vname,html[lang=mr] .row .v,.ask b,.lang.mr{-webkit-text-stroke:.03em currentColor} /* Tiro has one weight; fake bold smears Devanagari */
 img{max-width:100%;height:auto;display:block}
 button{font:inherit;cursor:pointer}
 #petals{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
@@ -40,21 +43,22 @@ button{font:inherit;cursor:pointer}
 #gate{position:fixed;inset:0;z-index:50;overflow-y:auto;transition:opacity .45s ease,visibility .45s}
 #gate.gone{opacity:0;visibility:hidden}
 /* Two carved doors behind the opening card; they swing open on language choice */
-#doors{position:fixed;inset:0;z-index:49;perspective:1600px;pointer-events:none}
+#doors{position:fixed;inset:0;z-index:49;perspective:1600px;pointer-events:none;background:var(--paper);transition:background-color .4s .4s}
+#doors.open{background-color:transparent}
+#doors:not(.open) .door{filter:blur(7px)}
 #doors.done{display:none}
 .door{position:absolute;top:0;bottom:0;width:50.2%;background-color:var(--paper);
   background-image:repeating-linear-gradient(45deg,rgba(217,165,168,.2) 0 1px,transparent 1px 24px),repeating-linear-gradient(-45deg,rgba(217,165,168,.2) 0 1px,transparent 1px 24px);
   box-shadow:inset 0 0 0 9px var(--paper),inset 0 0 0 10px var(--gold),inset 0 0 0 14px var(--paper),inset 0 0 0 15px rgba(179,146,80,.6);
-  transition:transform 2.2s cubic-bezier(.55,.05,.25,1),filter 2.2s;backface-visibility:hidden}
+  transition:transform 2.2s cubic-bezier(.55,.05,.25,1),filter .5s;backface-visibility:hidden}
 .door.l{left:0;transform-origin:left center}
 .door.r{right:0;transform-origin:right center}
 .door::after{content:"";position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 2px 4px rgba(0,0,0,.15);opacity:.25}
 .door.l::after{right:10px}.door.r::after{left:10px}
-#doors.open .door{transition-delay:.4s}
+#doors.open .door{transition-delay:.4s,0s}
 #doors.open .door.l{transform:rotateY(100deg);filter:brightness(.85)}
 #doors.open .door.r{transform:rotateY(-100deg);filter:brightness(.85)}
-#doors.open::before{opacity:1}
-#doors::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,236,190,.9),transparent 60%);opacity:0;transition:opacity 1.2s .3s}
+
 #gate .toran{position:absolute;top:0;left:0}
 .gate-in{min-height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(110px,15vw,180px) 22px 34px}
 .toran{width:100%;height:clamp(120px,16vw,190px);background:url(img/toran.webp) repeat-x top center/auto 100%;transform-origin:top center;animation:sway 6s ease-in-out infinite}
@@ -67,7 +71,7 @@ button{font:inherit;cursor:pointer}
 .g-names i{font-style:normal;color:var(--gold);font-size:.7em;margin:0 6px;display:inline-block;animation:popIn .8s 2.4s both}
 .g-names .gl{display:inline-block;animation:fromL 1.6s 1.2s cubic-bezier(.2,.7,.2,1) both}
 .g-names .gr{display:inline-block;animation:fromR 1.6s 1.2s cubic-bezier(.2,.7,.2,1) both}
-.g-date{font-family:var(--serif);font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);animation:fadeUp 1s 1.3s both}
+.g-date{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.18em;color:var(--rose-d);margin-top:4px;animation:fadeUp 1s 1.3s both}
 .ask{margin:auto 0 0;padding-top:28px;animation:fadeUp 1s 1.5s both}
 .ask b{display:block;font-family:var(--deva);font-weight:500;font-size:19px;color:var(--purple)}
 .ask span{display:block;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:2px}
@@ -92,7 +96,7 @@ section{position:relative;padding:44px max(24px,calc((100% - 680px)/2));text-ali
 .reveal.unveil.in{clip-path:circle(80% at 50% 40%)}
 .reveal.draw{opacity:1;transform:none;clip-path:inset(0 49.5%);transition:clip-path 1.6s ease}
 .reveal.draw.in{clip-path:inset(0 0)}
-.reveal.rise{transform:translateY(60px) scale(.85)}
+.reveal.rise{transform:translateY(60px) scale(.85)}.reveal.rise.in{transform:none}
 .count .cell{transform:rotateX(90deg);opacity:0;transition:transform .8s cubic-bezier(.3,1.4,.5,1),opacity .4s}
 .count.in .cell{transform:none;opacity:1}
 .count.in .cell:nth-child(2){transition-delay:.15s}.count.in .cell:nth-child(3){transition-delay:.3s}.count.in .cell:nth-child(4){transition-delay:.45s}
@@ -243,7 +247,6 @@ html[lang=en] .langswitch{font-family:var(--deva);color:var(--purple)}
     <div class="name reveal from-l" data-i="groom"></div>
     <div class="amp reveal pop" data-i="weds"></div>
     <div class="name reveal from-r" data-i="bride"></div>
-    <p class="kicker sub reveal d3" data-i="sub"></p>
   </section>
 
   <section id="when">
@@ -307,7 +310,6 @@ const T = {
     cite:"— KALIDASA, RAGHUVAMSHAM",
     inviteLine:"Together with our families, we joyfully invite you and your loved ones to the wedding of",
     groom:"Shripad", weds:"&amp;", bride:"Sonali",
-    sub:"A Maharashtrian Vedic Wedding",
     whenKicker:"Save the date",
     whenTitle:"The Auspicious Day",
     dateLbl:"Date", dateVal:"Monday, 4 January 2027",
@@ -340,7 +342,6 @@ const T = {
     cite:"— महाकवी कालिदास, रघुवंशम्",
     inviteLine:"या शुभ मंगल प्रसंगी आपण सहकुटुंब उपस्थित राहून वधू-वरांस शुभाशीर्वाद द्यावेत, ही सस्नेह विनंती.",
     groom:"चि. श्रीपाद", weds:"व", bride:"चि. सौ. कां. सोनाली",
-    sub:"॥ शुभविवाह ॥",
     whenKicker:"शुभमुहूर्त",
     whenTitle:"विवाह दिनांक",
     dateLbl:"दिनांक", dateVal:"सोमवार, दि. ४ जानेवारी २०२७",
