@@ -15,14 +15,14 @@
 <link rel="preload" as="image" href="img/ganesha.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Mukta:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Mukta:wght@400;500;600&family=Amita:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --sage:#c9d3cc; --green:#2e4a40; --green2:#4d6e60;
   --rose:#d9a5a8; --rose-d:#a8616a; --gold:#b39250; --gold-l:#e6d3a1;
   --paper:#fbf7ee; --paper2:#f4eddc; --purple:#4b2a6e; --ink:#3a332e; --muted:#77695c;
   --script:"Great Vibes",cursive; --serif:"Cormorant Garamond",Georgia,serif;
-  --deva:"Noto Serif Devanagari",serif; --body:"Mukta",system-ui,sans-serif;
+  --deva:"Noto Serif Devanagari",serif; --cal:"Amita","Noto Serif Devanagari",serif; --body:"Mukta",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -37,11 +37,12 @@ button{font:inherit;cursor:pointer}
 /* ===== Opening: language choice ===== */
 #gate{position:fixed;inset:0;z-index:50;overflow-y:auto;background:var(--paper);transition:opacity 1s ease,visibility 1s}
 #gate.gone{opacity:0;visibility:hidden}
-.gate-in{min-height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 22px 34px}
-.toran{width:calc(100% + 44px);max-width:none;margin:0 -22px;transform-origin:top center;animation:sway 6s ease-in-out infinite}
+#gate .toran{position:absolute;top:0;left:0}
+.gate-in{min-height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(110px,15vw,180px) 22px 34px}
+.toran{width:100%;height:clamp(120px,16vw,190px);background:url(img/toran.webp) repeat-x top center/auto 100%;transform-origin:top center;animation:sway 6s ease-in-out infinite}
 .g-ganesha{width:84px;margin-top:-6px;animation:fadeUp 1s .3s both}
 .g-invoke{font-family:var(--deva);color:var(--purple);font-size:15px;margin:8px 0 0;animation:fadeUp 1s .5s both}
-.g-mr{font-family:var(--deva);font-weight:700;color:var(--purple);font-size:40px;line-height:1.3;margin-top:14px;animation:fadeUp 1s .7s both}
+.g-mr{font-family:var(--cal);font-weight:700;color:var(--purple);font-size:46px;line-height:1.4;margin-top:14px;animation:fadeUp 1s .7s both}
 .g-en{font-family:var(--script);color:var(--green);font-size:46px;line-height:1;animation:fadeUp 1s .9s both}
 .g-lotus{width:230px;margin:16px auto 0;animation:fadeUp 1s 1.1s both}
 .g-names{font-family:var(--script);color:var(--green);font-size:36px;margin-top:8px;animation:fadeUp 1s 1.2s both}
@@ -58,10 +59,9 @@ button{font:inherit;cursor:pointer}
 .lang:hover,.lang:focus-visible{outline:none;background:var(--green2);color:var(--paper);border-color:var(--green2)}
 
 /* ===== Invitation column ===== */
-main{position:relative;z-index:1;max-width:480px;margin:0 auto;background:var(--paper);opacity:0;transition:opacity 1.1s .2s;
-  box-shadow:0 0 0 1px rgba(179,146,80,.35),0 20px 60px rgba(46,74,64,.18)}
+main{position:relative;z-index:1;background:var(--paper);opacity:0;transition:opacity 1.1s .2s}
 main.show{opacity:1}
-section{position:relative;padding:44px 24px;text-align:center}
+section{position:relative;padding:44px max(24px,calc((100% - 680px)/2));text-align:center}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
@@ -69,17 +69,16 @@ section{position:relative;padding:44px 24px;text-align:center}
 .kicker{font-family:var(--serif);font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin:0}
 html[lang=mr] .kicker{font-family:var(--deva);font-size:16px;letter-spacing:.02em;text-transform:none;color:var(--purple)}
 h2{margin:6px 0 0;font-weight:400;font-family:var(--script);color:var(--green);font-size:46px;line-height:1.1}
-html[lang=mr] h2{font-family:var(--deva);font-weight:700;color:var(--purple);font-size:30px;line-height:1.4}
+html[lang=mr] h2{font-family:var(--cal);font-weight:700;color:var(--purple);font-size:34px;line-height:1.5}
 p.body{font-size:19px;line-height:1.6;margin:12px 0 0;color:var(--ink)}
 html[lang=mr] p.body{font-size:17px;line-height:1.85}
 .lotus{width:210px;margin:22px auto}
 
 /* hero */
 .hero{padding-top:0}
-.hero .toran{margin-bottom:4px}
 .hero .g-ganesha{width:64px;margin:-4px auto 0;animation:none}
 .invoke{font-family:var(--deva);color:var(--purple);font-size:15px;margin:6px 0 0}
-.deities{width:100%;max-width:360px;margin:18px auto 0;animation:floaty 7s ease-in-out infinite}
+.deities{width:100%;max-width:min(440px,92vw);margin:18px auto 0;animation:floaty 7s ease-in-out infinite}
 .welcome{margin-top:6px}
 
 /* shloka */
@@ -91,7 +90,7 @@ html[lang=mr] .shloka p.mean{font-style:normal;font-size:15px;line-height:1.8}
 
 /* names */
 .names .name{font-family:var(--script);color:var(--green);font-size:68px;line-height:1.05}
-html[lang=mr] .names .name{font-family:var(--deva);font-weight:700;color:var(--purple);font-size:44px;line-height:1.45}
+html[lang=mr] .names .name{font-family:var(--cal);font-weight:700;color:var(--purple);font-size:46px;line-height:1.5}
 .names .amp{font-family:var(--script);color:var(--gold);font-size:34px;line-height:1;margin:2px 0}
 html[lang=mr] .names .amp{font-family:var(--deva);font-size:22px;margin:0}
 .names .sub{margin-top:16px}
@@ -140,8 +139,8 @@ html[lang=mr] .addr{font-size:16px;line-height:1.8}
 .contact{margin-top:22px;padding:20px 16px;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-6px;background:#fffdf7}
 .contact p{margin:0;font-family:var(--body);font-size:16px;line-height:1.55;color:var(--ink)}
 .contact .num{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--green);margin-top:6px;letter-spacing:.03em}
-.blessing{font-family:var(--deva);font-weight:600;font-size:22px;color:var(--purple);margin:26px 0 0}
-footer{max-width:480px;margin:0 auto;padding:16px 0 calc(30px + env(safe-area-inset-bottom));text-align:center;font-size:13px;letter-spacing:.14em;color:var(--green2);background:var(--paper2)}
+.blessing{font-family:var(--cal);font-weight:700;font-size:26px;color:var(--purple);margin:26px 0 0}
+footer{padding:16px 0 calc(30px + env(safe-area-inset-bottom));text-align:center;font-size:13px;letter-spacing:.14em;color:var(--green2);background:var(--paper2)}
 
 .langswitch{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:30;padding:8px 14px;border-radius:999px;border:1px solid var(--gold);background:rgba(251,247,238,.92);color:var(--green);font-size:15px;box-shadow:0 4px 12px rgba(46,74,64,.15);opacity:0;pointer-events:none;transition:opacity .5s}
 main.show ~ .langswitch{opacity:1;pointer-events:auto}
@@ -150,7 +149,14 @@ html[lang=en] .langswitch{font-family:var(--deva);color:var(--purple)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(.5deg)}}
 @keyframes floaty{50%{transform:translateY(-6px)}}
-@media (min-width:520px){main{margin-top:24px;border-radius:6px;overflow:hidden}.lang{font-size:21px}}
+@media (min-width:720px){
+  .langs{max-width:440px}.lang{font-size:21px}
+  .btns{flex-direction:row;flex-wrap:wrap;justify-content:center}.btns .btn{flex:1 1 220px;max-width:320px}
+  .peacocks{max-width:560px;margin-inline:auto}
+  .names .name{font-size:88px} html[lang=mr] .names .name{font-size:60px}
+  h2{font-size:56px} html[lang=mr] h2{font-size:40px}
+  .map iframe{height:360px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -160,7 +166,7 @@ html[lang=en] .langswitch{font-family:var(--deva);color:var(--purple)}
 <!-- Opening: language choice -->
 <div id="gate" role="dialog" aria-label="भाषा निवडा / Choose language">
   <div class="gate-in">
-    <img class="toran" src="img/toran.webp" width="1400" height="539" alt="" aria-hidden="true">
+    <div class="toran" aria-hidden="true"></div>
     <img class="g-ganesha" src="img/ganesha.webp" width="400" height="592" alt="Shri Ganesha">
     <p class="g-invoke">॥ श्री गणेशाय नमः ॥</p>
     <div class="g-mr">शुभविवाह</div>
@@ -177,8 +183,8 @@ html[lang=en] .langswitch{font-family:var(--deva);color:var(--purple)}
 </div>
 
 <main id="main">
+  <div class="toran" aria-hidden="true"></div>
   <section class="hero">
-    <img class="toran" src="img/toran.webp" width="1400" height="539" alt="" aria-hidden="true">
     <img class="g-ganesha" src="img/ganesha.webp" width="400" height="592" alt="Shri Ganesha">
     <p class="invoke">॥ श्री गणेशाय नमः ॥</p>
     <img class="deities reveal" src="img/shiv-parvati.webp" width="900" height="1121" alt="Lord Shiva and Mata Parvati seated together, with Nandi">
@@ -271,7 +277,7 @@ const T = {
     whenKicker:"Save the date",
     whenTitle:"The Auspicious Day",
     dateLbl:"Date", dateVal:"Monday, 4 January 2027",
-    cerLbl:"Ceremony", cerVal:"12:30 PM",
+    cerLbl:"Ceremony begins", cerVal:"10:30 AM",
     akLbl:"Muhurta · Akshata", akVal:"12:38 PM",
     countTitle:"Until the auspicious moment",
     days:"Days", hours:"Hours", mins:"Mins", secs:"Secs",
@@ -305,7 +311,7 @@ const T = {
     whenKicker:"शुभमुहूर्त",
     whenTitle:"विवाह दिनांक",
     dateLbl:"दिनांक", dateVal:"सोमवार, ४ जानेवारी २०२७",
-    cerLbl:"विवाह समारंभ", cerVal:"दुपारी १२:३० वा.",
+    cerLbl:"विवाह समारंभ प्रारंभ", cerVal:"सकाळी १०:३० वा.",
     akLbl:"अक्षता", akVal:"दुपारी १२:३८ वा.",
     countTitle:"शुभमुहूर्तास उरलेला वेळ",
     days:"दिवस", hours:"तास", mins:"मिनिटे", secs:"सेकंद",
@@ -358,11 +364,11 @@ function tick(){
 }
 setInterval(tick, 1000);
 
-// Google Calendar: 12:30–15:30 IST = 07:00–10:00 UTC
+// Google Calendar: 10:30–15:30 IST = 05:00–10:00 UTC
 document.getElementById("cal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
   + "&text=" + encodeURIComponent("Shripad & Sonali — Wedding / शुभविवाह")
-  + "&dates=20270104T070000Z/20270104T100000Z"
-  + "&details=" + encodeURIComponent("Ceremony 12:30 PM · Akshata 12:38 PM\n" + location.origin + location.pathname)
+  + "&dates=20270104T050000Z/20270104T100000Z"
+  + "&details=" + encodeURIComponent("Ceremony begins 10:30 AM · Akshata 12:38 PM\n" + location.origin + location.pathname)
   + "&location=" + encodeURIComponent("Seasons Banquets & Lawns (Hall No. 1), Durga Chowk, Yamuna Nagar, Nigdi, Pimpri-Chinchwad, Pune 411044");
 
 document.getElementById("share").onclick = async () => {
