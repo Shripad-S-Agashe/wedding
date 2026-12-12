@@ -251,7 +251,6 @@ html[lang=en] .langswitch{font-family:var(--deva);color:var(--purple)}
     <h2 class="reveal d1" data-i="whenTitle"></h2>
     <div class="panel reveal d2">
       <div class="row"><span class="l" data-i="dateLbl"></span><span class="v" data-i="dateVal"></span></div>
-      <div class="row"><span class="l" data-i="cerLbl"></span><span class="v" data-i="cerVal"></span></div>
       <div class="row hi"><span class="l" data-i="akLbl"></span><span class="v" data-i="akVal"></span></div>
     </div>
     <p class="kicker count-t reveal" data-i="countTitle"></p>
@@ -313,8 +312,7 @@ const T = {
     whenKicker:"Save the date",
     whenTitle:"The Auspicious Day",
     dateLbl:"Date", dateVal:"Monday, 4 January 2027",
-    cerLbl:"Ceremony begins", cerVal:"10:30 AM",
-    akLbl:"Muhurta · Akshata", akVal:"12:38 PM",
+    akLbl:"Muhurta · Akshata", akVal:"12:30 PM",
     countTitle:"Until the auspicious moment",
     days:"Days", hours:"Hours", mins:"Mins", secs:"Secs",
     arrived:"Shubh Mangal Savdhan! The auspicious moment has arrived.",
@@ -347,8 +345,7 @@ const T = {
     whenKicker:"शुभमुहूर्त",
     whenTitle:"विवाह दिनांक",
     dateLbl:"दिनांक", dateVal:"सोमवार, दि. ४ जानेवारी २०२७",
-    cerLbl:"विवाह समारंभ प्रारंभ", cerVal:"सकाळी १०:३० वाजता",
-    akLbl:"अक्षता", akVal:"दुपारी १२:३८ वाजता",
+    akLbl:"अक्षता", akVal:"दुपारी १२:३० वाजता",
     countTitle:"शुभमुहूर्तास उरलेला वेळ",
     days:"दिवस", hours:"तास", mins:"मिनिटे", secs:"सेकंद",
     arrived:"शुभमंगल सावधान! शुभमुहूर्त आला आहे.",
@@ -386,8 +383,8 @@ function apply(l){
   tick();
 }
 
-// Countdown to the Akshata muhurta: 4 Jan 2027, 12:38 IST
-const MUHURTA = Date.parse("2027-01-04T12:38:00+05:30");
+// Countdown to the Akshata muhurta: 4 Jan 2027, 12:30 IST
+const MUHURTA = Date.parse("2027-01-04T12:30:00+05:30");
 function tick(){
   if(!lang) return;
   const s = Math.max(0, Math.floor((MUHURTA - Date.now())/1000));
@@ -400,11 +397,11 @@ function tick(){
 }
 setInterval(tick, 1000);
 
-// Google Calendar: 10:30–15:30 IST = 05:00–10:00 UTC
+// Google Calendar: 12:30–15:30 IST = 07:00–10:00 UTC
 document.getElementById("cal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
   + "&text=" + encodeURIComponent("Shripad & Sonali — Wedding / शुभविवाह")
-  + "&dates=20270104T050000Z/20270104T100000Z"
-  + "&details=" + encodeURIComponent("Ceremony begins 10:30 AM · Akshata 12:38 PM\n" + location.origin + location.pathname)
+  + "&dates=20270104T070000Z/20270104T100000Z"
+  + "&details=" + encodeURIComponent("Muhurta · Akshata 12:30 PM\n" + location.origin + location.pathname)
   + "&location=" + encodeURIComponent("Seasons Banquets & Lawns (Hall No. 1), Durga Chowk, Yamuna Nagar, Nigdi, Pimpri-Chinchwad, Pune 411044");
 
 document.getElementById("share").onclick = async () => {
