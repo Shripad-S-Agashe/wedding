@@ -180,6 +180,8 @@ html[lang=mr] .addr{font-size:16px;line-height:1.8}
 .peacocks{display:flex;justify-content:space-between;align-items:flex-end;margin:20px -10px 0}
 .peacocks img{width:46%}
 .peacocks img:last-child{scale:-1 1}
+/* scale:-1 also mirrors the slide, so the right peacock needs the opposite offset to come in from the right */
+.peacocks img:last-child.reveal.from-r{transform:translateX(-45vw)}.peacocks img:last-child.reveal.from-r.in{transform:none}
 .contact{margin-top:22px;padding:10px 18px;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-6px;background:#fffdf7}
 .contact p{margin:8px 0 2px;font-family:var(--body);font-size:16px;line-height:1.55;color:var(--ink)}
 .person{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;padding:12px 0}
