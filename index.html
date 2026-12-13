@@ -7,12 +7,12 @@
 <meta name="description" content="सस्नेह निमंत्रण · You are warmly invited · Monday, 4 January 2027 · Nigdi, Pune">
 <meta property="og:title" content="शुभविवाह · Shripad & Sonali">
 <meta property="og:description" content="सोमवार, ४ जानेवारी २०२७ · Monday, 4 January 2027 · Seasons Banquets, Nigdi, Pune">
-<meta property="og:image" content="https://shripad-s-agashe.github.io/wedding/img/share.jpg">
+<meta property="og:image" content="https://shripad-s-agashe.github.io/wedding/img/share.jpg?v=3">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#c9d3cc">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪷</text></svg>">
-<link rel="preload" as="image" href="img/toran.webp">
-<link rel="preload" as="image" href="img/ganesha.webp">
+<link rel="preload" as="image" href="img/toran.webp?v=3">
+<link rel="preload" as="image" href="img/ganesha.webp?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Tiro+Devanagari+Marathi&family=Mukta:wght@400;500;600&display=swap" rel="stylesheet">
@@ -69,7 +69,7 @@ button{font:inherit;cursor:pointer}
 
 #gate .toran{position:absolute;top:0;left:0}
 .gate-in{min-height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(110px,15vw,180px) 22px 34px}
-.toran{width:100%;height:clamp(120px,16vw,190px);background:url(img/toran.webp) repeat-x top center/auto 100%;transform-origin:top center;animation:sway 6s ease-in-out infinite}
+.toran{width:100%;height:clamp(120px,16vw,190px);background:url(img/toran.webp?v=3) repeat-x top center/auto 100%;transform-origin:top center;animation:sway 6s ease-in-out infinite}
 .g-ganesha{width:84px;margin-top:-6px;animation:fadeUp 1s .3s both}
 .g-invoke{font-family:var(--deva);color:var(--purple);font-size:15px;margin:8px 0 0;animation:fadeUp 1s .5s both}
 .g-mr{font-family:var(--cal);font-weight:700;color:var(--purple);font-size:46px;line-height:1.4;margin-top:14px;animation:fadeUp 1s .7s both}
@@ -181,7 +181,7 @@ html[lang=mr] .addr{font-size:16px;line-height:1.8}
 .peacocks img{width:46%}
 .peacocks img:last-child{scale:-1 1}
 .contact{margin-top:22px;padding:10px 18px;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-6px;background:#fffdf7}
-.contact p{margin:0;font-family:var(--body);font-size:16px;line-height:1.55;color:var(--ink)}
+.contact p{margin:8px 0 2px;font-family:var(--body);font-size:16px;line-height:1.55;color:var(--ink)}
 .person{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;padding:12px 0}
 @media (max-width:370px){.person{justify-content:center}.person .num{font-size:18px}.act{width:40px;height:40px}}
 .person+.person{border-top:1px dashed rgba(179,146,80,.5)}
@@ -194,10 +194,10 @@ html[lang=mr] .addr{font-size:16px;line-height:1.8}
 .blessing{font-family:var(--cal);font-weight:700;font-size:26px;color:var(--purple);margin:26px 0 0}
 footer{padding:16px 0 calc(30px + env(safe-area-inset-bottom));text-align:center;font-size:13px;letter-spacing:.14em;color:var(--green2);background:var(--paper2)}
 
-.scrollhint{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 18px 8px;border-radius:999px;background:rgba(251,247,238,.94);border:1px solid var(--gold);box-shadow:0 6px 18px rgba(46,74,64,.18);color:var(--green);font-family:var(--body);font-size:14px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .6s}
+.scrollhint{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:rgba(251,247,238,.94);border:1px solid var(--gold);box-shadow:0 6px 18px rgba(46,74,64,.18);color:var(--green);font-family:var(--body);font-size:14px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .6s}
 html[lang=mr] .scrollhint{color:var(--purple);font-size:15px}
 .scrollhint.on{opacity:1}
-.scrollhint svg{width:22px;height:22px;animation:nudge 1.4s ease-in-out infinite}
+.scrollhint svg{width:26px;height:26px;animation:nudge 1.4s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(5px)}}
 .music{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:30;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:rgba(251,247,238,.92);color:var(--green);box-shadow:0 4px 12px rgba(46,74,64,.15);display:none;align-items:center;justify-content:center}
 .music.ready{display:flex}
@@ -243,11 +243,11 @@ html[lang=en] .langswitch{font-family:var(--deva);color:var(--purple)}
 <div id="gate" role="dialog" aria-label="भाषा निवडा / Choose language">
   <div class="gate-in">
     <div class="toran" aria-hidden="true"></div>
-    <img class="g-ganesha" src="img/ganesha.webp" width="400" height="592" alt="Shri Ganesha">
+    <img class="g-ganesha" src="img/ganesha.webp?v=3" width="400" height="592" alt="Shri Ganesha">
     <p class="g-invoke">॥ श्री गणेशाय नमः ॥</p>
     <div class="g-mr">शुभविवाह</div>
     <div class="g-en">Wedding Invitation</div>
-    <img class="g-lotus" src="img/lotus.webp" width="1000" height="160" alt="" aria-hidden="true">
+    <img class="g-lotus" src="img/lotus.webp?v=3" width="1000" height="160" alt="" aria-hidden="true">
     <div class="g-names"><span class="gl">Shripad</span> <i>&amp;</i> <span class="gr">Sonali</span></div>
     <div class="g-date">04 · 01 · 2027</div>
     <p class="ask"><b>कृपया भाषा निवडा</b><span>Choose your language</span></p>
@@ -261,9 +261,9 @@ html[lang=en] .langswitch{font-family:var(--deva);color:var(--purple)}
 <main id="main">
   <div class="toran" aria-hidden="true"></div>
   <section class="hero">
-    <img class="g-ganesha" src="img/ganesha.webp" width="400" height="592" alt="Shri Ganesha">
+    <img class="g-ganesha" src="img/ganesha.webp?v=3" width="400" height="592" alt="Shri Ganesha">
     <p class="invoke">॥ श्री गणेशाय नमः ॥</p>
-    <img class="deities reveal unveil" src="img/shiv-parvati.webp" width="900" height="1121" alt="Lord Shiva and Mata Parvati seated together, with Nandi">
+    <img class="deities reveal unveil" src="img/shiv-parvati.webp?v=3" width="900" height="1121" alt="Lord Shiva and Mata Parvati seated together, with Nandi">
     <div class="welcome">
       <p class="kicker reveal" data-i="kicker"></p>
       <h2 class="reveal d1" data-i="welcome"></h2>
@@ -279,7 +279,7 @@ html[lang=en] .langswitch{font-family:var(--deva);color:var(--purple)}
 
   <section class="names">
     <p class="body reveal" data-i="inviteLine" style="margin:0"></p>
-    <img class="lotus reveal draw" src="img/lotus.webp" width="1000" height="160" alt="" aria-hidden="true">
+    <img class="lotus reveal draw" src="img/lotus.webp?v=3" width="1000" height="160" alt="" aria-hidden="true">
     <div class="name reveal from-l" data-i="groom"></div>
     <p class="parents reveal from-l" data-i="groomOf"></p>
     <div class="amp reveal pop" data-i="weds"></div>
@@ -308,7 +308,7 @@ html[lang=en] .langswitch{font-family:var(--deva);color:var(--purple)}
   </section>
 
   <section id="where">
-    <img class="chhatri reveal rise" src="img/chhatri.webp" width="600" height="868" alt="" aria-hidden="true">
+    <img class="chhatri reveal rise" src="img/chhatri.webp?v=3" width="600" height="868" alt="" aria-hidden="true">
     <p class="kicker reveal" data-i="whereKicker"></p>
     <h2 class="reveal d1" data-i="whereTitle"></h2>
     <div class="vname reveal d1" data-i="venue"></div>
@@ -325,8 +325,9 @@ html[lang=en] .langswitch{font-family:var(--deva);color:var(--purple)}
   <section class="closing">
     <h2 class="reveal" data-i="joinTitle"></h2>
     <p class="body reveal d1" data-i="closing"></p>
-    <div class="peacocks" aria-hidden="true"><img class="reveal from-l" src="img/peacock.webp" width="640" height="745" alt=""><img class="reveal from-r" src="img/peacock.webp" width="640" height="745" alt=""></div>
+    <div class="peacocks" aria-hidden="true"><img class="reveal from-l" src="img/peacock.webp?v=3" width="640" height="745" alt=""><img class="reveal from-r" src="img/peacock.webp?v=3" width="640" height="745" alt=""></div>
     <div class="contact reveal">
+      <p data-i="helpNote"></p>
       <div class="person">
         <div class="num">+91 86980 44771</div>
         <div class="acts">
@@ -344,15 +345,15 @@ html[lang=en] .langswitch{font-family:var(--deva);color:var(--purple)}
         </div>
       </div>
     </div>
-    <img class="lotus reveal draw" src="img/lotus.webp" width="1000" height="160" alt="" aria-hidden="true">
+    <img class="lotus reveal draw" src="img/lotus.webp?v=3" width="1000" height="160" alt="" aria-hidden="true">
     <p class="blessing">॥ शुभं भवतु ॥</p>
   </section>
 </main>
 <footer><span data-i="footer"></span></footer>
 <button class="langswitch" id="switch" type="button"></button>
-<div class="scrollhint" id="hint" aria-hidden="true"><span data-i="scroll"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+<div class="scrollhint" id="hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
 <button class="music" id="music" type="button" aria-label="Music on/off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
-<audio id="bgm" src="audio/music.mp3" loop preload="none"></audio>
+<audio id="bgm" src="audio/music.mp3?v=3" loop preload="none"></audio>
 
 <script>
 const T = {
@@ -382,7 +383,7 @@ const T = {
     directions:"Get directions", openMaps:"Open in Google Maps",
     joinTitle:"Please Join Us",
     closing:"Your presence and blessings would make our day complete. We look forward to celebrating with you and your family.",
-    scroll:"Scroll down to see the invitation",
+    helpNote:"Any questions or need a hand finding us? Feel free to reach out.",
     waMsg:"Namaskar! I received your wedding invitation and had a question.",
     footer:"WITH LOVE · 04.01.2027",
     switchTo:"मराठी",
@@ -414,7 +415,7 @@ const T = {
     directions:"मार्ग दाखवा", openMaps:"गुगल मॅप्समध्ये उघडा",
     joinTitle:"आपण अवश्य यावे",
     closing:"वरील विनंतीस मान देऊन शुभकार्यास येण्याची कृपा करावी. आपल्या सहकुटुंब उपस्थितीची आम्ही आतुरतेने वाट पाहत आहोत.",
-    scroll:"निमंत्रण पाहण्यासाठी खाली सरकवा",
+    helpNote:"काही प्रश्न असल्यास किंवा मदत हवी असल्यास, नक्की संपर्क करा.",
     waMsg:"नमस्कार! आपले विवाह निमंत्रण मिळाले, मला एक प्रश्न विचारायचा होता.",
     footer:"सस्नेह · ०४.०१.२०२७",
     switchTo:"English",
@@ -464,7 +465,7 @@ document.getElementById("switch").onclick = () => apply(lang === "mr" ? "en" : "
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:0, rootMargin:"0px 0px -12% 0px"});
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Background music: starts on the language tap (browsers need a tap first). The button only shows once a file at audio/music.mp3 actually plays.
+// Background music: starts on the language tap (browsers need a tap first). The button only shows once a file at audio/music.mp3?v=3 actually plays.
 const bgm = document.getElementById("bgm"), mbtn = document.getElementById("music");
 bgm.volume = .5;
 function playMusic(){ bgm.play().then(() => mbtn.classList.add("ready","playing")).catch(() => {}); }
