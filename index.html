@@ -462,7 +462,9 @@ document.getElementById("cal").href = "https://calendar.google.com/calendar/rend
 
 document.getElementById("switch").onclick = () => apply(lang === "mr" ? "en" : "mr");
 
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:0, rootMargin:"0px 0px -12% 0px"});
+// Side slide-ins start fully off-screen, where the page clip hides them from the observer, so watch their parent instead.
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target._kids.forEach(k => k.classList.add("in")); io.unobserve(e.target); } }), {threshold:0, rootMargin:"0px 0px -12% 0px"});
+function watch(el){ const t = el.matches(".from-l,.from-r") ? el.parentElement : el; (t._kids ||= []).push(el); io.observe(t); }
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Background music: starts on the language tap (browsers need a tap first). The button only shows once a file at audio/music.mp3?v=3 actually plays.
@@ -484,7 +486,7 @@ function enter(l){
   setTimeout(() => { if (scrollY < 60) hint.classList.add("on"); }, reduce ? 0 : 2600);
   addEventListener("scroll", function off(){ if (scrollY > 60) { hint.classList.remove("on"); removeEventListener("scroll", off); } }, {passive:true});
   setTimeout(() => doors.classList.add("done"), reduce ? 0 : 3000);
-  setTimeout(() => { document.querySelectorAll(".reveal").forEach(el => io.observe(el)); burst(); }, reduce ? 0 : 900);
+  setTimeout(() => { document.querySelectorAll(".reveal").forEach(watch); burst(); }, reduce ? 0 : 900);
 }
 document.querySelectorAll(".lang").forEach(b => b.onclick = () => enter(b.dataset.lang));
 
