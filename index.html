@@ -61,6 +61,8 @@ button{font:inherit;cursor:pointer}
 /* each lattice starts at the centre seam and runs outwards, so the two doors mirror exactly on any width */
 .door.l{left:0;transform-origin:left center;background-position:right center}
 .door.r{left:50%;transform-origin:right center;background-position:left center}
+.door::after{content:"";position:absolute;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;border:3px solid var(--gold);background:radial-gradient(circle,var(--gold-l) 0 3px,transparent 4px);box-shadow:0 2px 5px rgba(0,0,0,.18)}
+.door.l::after{right:12px}.door.r::after{left:12px}
 #doors.open .door{transition-delay:.4s,0s}
 #doors.open .door.l{transform:rotateY(100deg);filter:brightness(.85)}
 #doors.open .door.r{transform:rotateY(-100deg);filter:brightness(.85)}
@@ -178,13 +180,15 @@ html[lang=mr] .addr{font-size:16px;line-height:1.8}
 .peacocks{display:flex;justify-content:space-between;align-items:flex-end;margin:20px -10px 0}
 .peacocks img{width:46%}
 .peacocks img:last-child{scale:-1 1}
-.contact{margin-top:22px;padding:22px 20px;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-6px;background:#fffdf7}
+.contact{margin-top:22px;padding:10px 18px;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-6px;background:#fffdf7}
 .contact p{margin:0;font-family:var(--body);font-size:16px;line-height:1.55;color:var(--ink)}
-.person{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(179,146,80,.5)}
-.person .num{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--green);letter-spacing:.03em}
-.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.act{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;border-radius:12px;border:1.5px solid var(--green);color:var(--green);text-decoration:none;font-family:var(--body);font-weight:600;font-size:14px;transition:background .2s,color .2s}
-.act svg{width:20px;height:20px}
+.person{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;padding:12px 0}
+@media (max-width:370px){.person{justify-content:center}.person .num{font-size:18px}.act{width:40px;height:40px}}
+.person+.person{border-top:1px dashed rgba(179,146,80,.5)}
+.person .num{font-family:var(--serif);font-weight:700;font-size:20px;color:var(--green);white-space:nowrap}
+.acts{display:flex;gap:8px}
+.act{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--green);color:var(--green);text-decoration:none;font-family:var(--body);font-weight:600;font-size:14px;transition:background .2s,color .2s}
+.act svg{width:20px;height:20px;flex:none}
 .act:hover,.act:focus-visible{outline:none;background:var(--green);color:var(--paper)}
 .act.wa{background:#1f7a46;border-color:#1f7a46;color:#fff}
 .blessing{font-family:var(--cal);font-weight:700;font-size:26px;color:var(--purple);margin:26px 0 0}
@@ -323,21 +327,20 @@ html[lang=en] .langswitch{font-family:var(--deva);color:var(--purple)}
     <p class="body reveal d1" data-i="closing"></p>
     <div class="peacocks" aria-hidden="true"><img class="reveal from-l" src="img/peacock.webp" width="640" height="745" alt=""><img class="reveal from-r" src="img/peacock.webp" width="640" height="745" alt=""></div>
     <div class="contact reveal">
-      <p data-i="helpNote"></p>
       <div class="person">
         <div class="num">+91 86980 44771</div>
         <div class="acts">
-          <a class="act" href="tel:+918698044771"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg><span data-i="call"></span></a>
-          <a class="act" href="sms:+918698044771"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span data-i="sms"></span></a>
-          <a class="act wa" data-n="918698044771" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.9-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg><span data-i="wa"></span></a>
+          <a class="act" aria-label="Call" href="tel:+918698044771"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></a>
+          <a class="act" aria-label="Message" href="sms:+918698044771"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></a>
+          <a class="act wa" aria-label="WhatsApp" data-n="918698044771" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.9-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg></a>
         </div>
       </div>
       <div class="person">
         <div class="num">+91 86980 53215</div>
         <div class="acts">
-          <a class="act" href="tel:+918698053215"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg><span data-i="call"></span></a>
-          <a class="act" href="sms:+918698053215"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span data-i="sms"></span></a>
-          <a class="act wa" data-n="918698053215" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.9-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg><span data-i="wa"></span></a>
+          <a class="act" aria-label="Call" href="tel:+918698053215"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></a>
+          <a class="act" aria-label="Message" href="sms:+918698053215"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></a>
+          <a class="act wa" aria-label="WhatsApp" data-n="918698053215" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.9-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg></a>
         </div>
       </div>
     </div>
@@ -379,8 +382,6 @@ const T = {
     directions:"Get directions", openMaps:"Open in Google Maps",
     joinTitle:"Please Join Us",
     closing:"Your presence and blessings would make our day complete. We look forward to celebrating with you and your family.",
-    helpNote:"Need any help on the day, or finding the venue? Feel free to reach us on either number.",
-    call:"Call", sms:"Message", wa:"WhatsApp",
     scroll:"Scroll down to see the invitation",
     waMsg:"Namaskar! I received your wedding invitation and had a question.",
     footer:"WITH LOVE · 04.01.2027",
@@ -413,8 +414,6 @@ const T = {
     directions:"मार्ग दाखवा", openMaps:"गुगल मॅप्समध्ये उघडा",
     joinTitle:"आपण अवश्य यावे",
     closing:"वरील विनंतीस मान देऊन शुभकार्यास येण्याची कृपा करावी. आपल्या सहकुटुंब उपस्थितीची आम्ही आतुरतेने वाट पाहत आहोत.",
-    helpNote:"काही अडचण आल्यास किंवा ठिकाण शोधायला मदत हवी असल्यास, खालीलपैकी कोणत्याही नंबरवर मोकळेपणाने संपर्क करा.",
-    call:"कॉल", sms:"मेसेज", wa:"व्हॉट्‌सॲप",
     scroll:"निमंत्रण पाहण्यासाठी खाली सरकवा",
     waMsg:"नमस्कार! आपले विवाह निमंत्रण मिळाले, मला एक प्रश्न विचारायचा होता.",
     footer:"सस्नेह · ०४.०१.२०२७",
