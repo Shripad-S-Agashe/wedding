@@ -129,7 +129,8 @@ html[lang=mr] .shloka p.mean{font-style:normal;font-size:15px;line-height:1.8}
 html[lang=mr] .names .name{font-family:var(--cal);color:var(--purple);font-size:min(46px,9.6vw);line-height:1.5;white-space:nowrap}
 .names .amp{font-family:var(--script);color:var(--gold);font-size:34px;line-height:1;margin:2px 0}
 html[lang=mr] .names .amp{font-family:var(--deva);font-size:22px;margin:0}
-.names .sub{margin-top:16px}
+.parents{margin:2px 0 6px;font-size:17px;line-height:1.55;color:var(--muted)}
+html[lang=mr] .parents{font-size:16px;line-height:1.75;color:var(--ink)}
 
 /* when */
 .panel{margin:20px 0 0;background:#fffdf7;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-6px;padding:8px 22px}
@@ -245,8 +246,10 @@ html[lang=en] .langswitch{font-family:var(--deva);color:var(--purple)}
     <p class="body reveal" data-i="inviteLine" style="margin:0"></p>
     <img class="lotus reveal draw" src="img/lotus.webp" width="1000" height="160" alt="" aria-hidden="true">
     <div class="name reveal from-l" data-i="groom"></div>
+    <p class="parents reveal from-l" data-i="groomOf"></p>
     <div class="amp reveal pop" data-i="weds"></div>
     <div class="name reveal from-r" data-i="bride"></div>
+    <p class="parents reveal from-r" data-i="brideOf"></p>
   </section>
 
   <section id="when">
@@ -310,6 +313,8 @@ const T = {
     cite:"— KALIDASA, RAGHUVAMSHAM",
     inviteLine:"Together with our families, we joyfully invite you and your loved ones to the wedding of",
     groom:"Shripad", weds:"&amp;", bride:"Sonali",
+    groomOf:"Son of Late Mr. Sudhir Govind Agashe<br>&amp; Mrs. Snehal Sudhir Agashe",
+    brideOf:"Daughter of Mr. Haribhau Devrao Ubale<br>&amp; Mrs. Ranjana Haribhau Ubale",
     whenKicker:"Save the date",
     whenTitle:"The Auspicious Day",
     dateLbl:"Date", dateVal:"Monday, 4 January 2027",
@@ -342,6 +347,8 @@ const T = {
     cite:"— महाकवी कालिदास, रघुवंशम्",
     inviteLine:"या शुभ मंगल प्रसंगी आपण सहकुटुंब उपस्थित राहून वधू-वरांस शुभाशीर्वाद द्यावेत, ही सस्नेह विनंती.",
     groom:"चि. श्रीपाद", weds:"व", bride:"चि. सौ. कां. सोनाली",
+    groomOf:"कै. सुधीर गोविंद आगाशे व<br>श्रीमती स्नेहल सुधीर आगाशे यांचे सुपुत्र",
+    brideOf:"श्री. हरिभाऊ देवराव उबाळे व<br>सौ. रंजना हरिभाऊ उबाळे यांची सुकन्या",
     whenKicker:"शुभमुहूर्त",
     whenTitle:"विवाह दिनांक",
     dateLbl:"दिनांक", dateVal:"सोमवार, दि. ४ जानेवारी २०२७",
